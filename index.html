@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merdeneaua lui Andrei — Merdenele cu Caracatiță, Brașov</title>
+  <meta name="description" content="Merdenele cu caracatiță artizanale din Brașov, create de Andrei cu 30 de ani de experiență. Rețetă unică, gust de neuitat.">
+  <meta property="og:title" content="Merdeneaua lui Andrei — Merdenele cu Caracatiță">
+  <meta property="og:description" content="Merdenele cu caracatiță artizanale din Brașov. Rețetă unică, pasiune autentică.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css">
+
+  <style>
+    :root {
+      --crimson: #8B0000;
+      --crimson-deep: #5a0000;
+      --gold: #FFD700;
+      --gold-muted: #c9a800;
+      --wheat: #F5DEB3;
+      --wheat-light: #fdf6e3;
+      --ink: #1a0a00;
+      --ink-soft: #3d1c08;
+      --cream: #fef9f0;
+      --white: #ffffff;
+
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 12px; height: 12px;
+      background: var(--crimson);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background 0.2s;
+      mix-blend-mode: multiply;
+    }
+    .cursor.large {
+      width: 56px; height: 56px;
+      background: var(--gold);
+    }
+    .cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      width: 40px; height: 40px;
+      border: 1.5px solid var(--crimson);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s, border-color 0.3s;
+      opacity: 0.4;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--crimson); border-radius: 2px; }
+
+    /* TYPOGRAPHY UTILITIES */
+    .split-word { overflow: hidden; display: inline-block; }
+    .split-word-inner { display: inline-block; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.5rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, backdrop-filter 0.4s, padding 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(254,249,240,0.95);
+      padding: 1rem 4rem;
+      border-bottom: 1px solid rgba(139,0,0,0.08);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 42px; height: 42px;
+      background: var(--crimson);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-logo-icon svg {
+      width: 24px; height: 24px;
+      fill: var(--gold);
+    }
+    .nav-logo-text {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--crimson);
+      line-height: 1.2;
+    }
+    .nav-logo-text span {
+      display: block;
+      font-size: 0.65rem;
+      font-family: var(--font-body);
+      font-weight: 400;
+      color: var(--ink-soft);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--crimson);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--crimson); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--crimson);
+      color: var(--white) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 0;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--crimson-deep) !important; }
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: none;
+      background: none;
+      border: none;
+      padding: 4px;
+      z-index: 200;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--crimson);
+      transition: transform 0.3s, opacity 0.3s;
+      transform-origin: center;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--crimson);
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.77,0,0.175,1);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu a {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      color: var(--wheat);
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10rem 5rem 6rem 5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-label::before {
+      content: '';
+      width: 32px; height: 1px;
+      background: var(--crimson);
+    }
+
+    .hero-h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--crimson);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      font-weight: 300;
+      color: var(--ink-soft);
+      line-height: 1.7;
+      max-width: 42ch;
+      margin-bottom: 3rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: var(--white);
+      border: none;
+      padding: 1rem 2.4rem;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: none;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateX(-101%);
+      transition: transform 0.35s cubic-bezier(0.77,0,0.175,1);
+      z-index: 0;
+    }
+    .btn-primary:hover::before { transform: translateX(0); }
+    .btn-primary span { position: relative; z-index: 1; color: inherit; }
+    .btn-primary:hover span { color: var(--ink); }
+
+    .btn-ghost {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--crimson); }
+    .btn-ghost i { font-size: 1.1rem; }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transform-origin: center;
+    }
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, var(--cream) 0%, transparent 30%);
+    }
+
+    /* OCTOPUS DECORATIVE SVG */
+    .octo-deco {
+      position: absolute;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .hero-scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .scroll-line {
+      width: 40px; height: 1px;
+      background: var(--crimson);
+      position: relative;
+      overflow: hidden;
+    }
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: var(--gold);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    /* MARQUEE */
+    .marquee-strip {
+      background: var(--crimson);
+      overflow: hidden;
+      padding: 0.9rem 0;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 0;
+      animation: marqueeScroll 20s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0 2rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--wheat);
+    }
+    .marquee-item i {
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 10rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8rem;
+      align-items: center;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image-wrap img {
+      width: 100%;
+      height: 620px;
+      object-fit: cover;
+      display: block;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -2rem;
+      right: -2rem;
+      width: 130px; height: 130px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+    }
+    .about-badge strong {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .about-badge span {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      line-height: 1.3;
+    }
+
+    .about-content {}
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--crimson);
+    }
+
+    .about-h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+    .about-h2 em {
+      font-style: italic;
+      color: var(--crimson);
+    }
+
+    .about-text {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--ink-soft);
+      line-height: 1.9;
+      margin-bottom: 3rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(139,0,0,0.1);
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: var(--font-heading);
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--crimson);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+
+    /* PRODUCT */
+    .product {
+      background: var(--crimson);
+      padding: 10rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-header {
+      text-align: center;
+      margin-bottom: 6rem;
+      position: relative;
+      z-index: 2;
+    }
+    .product-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .product-h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+    }
+    .product-h2 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .product-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 3rem;
+      align-items: end;
+      position: relative;
+      z-index: 2;
+    }
+
+    .product-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .product-feature {
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 1.5rem;
+    }
+    .product-feature h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--wheat);
+      margin-bottom: 0.5rem;
+    }
+    .product-feature p {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: rgba(245,222,179,0.7);
+      line-height: 1.7;
+    }
+
+    .product-hero-image {
+      text-align: center;
+    }
+    .product-hero-image img {
+      width: 100%;
+      height: 560px;
+      object-fit: cover;
+      display: block;
+    }
+    .product-image-label {
+      margin-top: 1.5rem;
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .product-right {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .product-right .product-feature {
+      text-align: right;
+    }
+
+    /* BIG QUOTE */
+    .big-quote {
+      padding: 9rem 5rem;
+      background: var(--wheat-light);
+      position: relative;
+      overflow: hidden;
+    }
+    .big-quote blockquote {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 4vw, 3.5rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.4;
+      max-width: 22ch;
+      position: relative;
+      z-index: 2;
+    }
+    .big-quote blockquote::before {
+      content: '"';
+      position: absolute;
+      top: -4rem; left: -2rem;
+      font-size: 18rem;
+      font-family: var(--font-heading);
+      color: var(--crimson);
+      opacity: 0.06;
+      line-height: 1;
+      z-index: -1;
+    }
+    .quote-author {
+      margin-top: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .quote-author-line {
+      width: 32px; height: 1px;
+      background: var(--crimson);
+    }
+    .quote-author-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    /* PROCESS */
+    .process {
+      padding: 10rem 5rem;
+      background: var(--cream);
+    }
+    .process-header {
+      margin-bottom: 6rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+    }
+    .process-h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .process-h2 em { color: var(--crimson); font-style: italic; }
+
+    .process-intro {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--ink-soft);
+      line-height: 1.8;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid rgba(139,0,0,0.12);
+    }
+    .process-step {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid rgba(139,0,0,0.12);
+      position: relative;
+      transition: background 0.3s;
+    }
+    .process-step:last-child { border-right: none; }
+    .process-step:hover { background: var(--wheat-light); }
+    .step-num {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: rgba(139,0,0,0.08);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    .step-icon {
+      font-size: 1.6rem;
+      color: var(--crimson);
+      margin-bottom: 1rem;
+    }
+    .step-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+    .step-text {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+
+    /* CONTACT */
+    .contact {
+      padding: 10rem 5rem;
+      background: var(--ink);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8rem;
+      align-items: start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-left {}
+    .contact-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .contact-h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 4.5vw, 4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 3rem;
+    }
+    .contact-h2 em { font-style: italic; color: var(--gold); }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .contact-detail i {
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-top: 0.1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail-text {}
+    .contact-detail-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 0.25rem;
+    }
+    .contact-detail-value {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--wheat);
+    }
+    .contact-detail-value a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-detail-value a:hover { color: var(--gold); }
+
+    /* FORM */
+    .contact-form {}
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.6rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 300;
+      padding: 0.9rem 1.2rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      border-radius: 0;
+      resize: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.25);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      background: rgba(255,215,0,0.04);
+    }
+    .form-group textarea { min-height: 130px; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      padding: 1.1rem 2rem;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .form-submit:hover { background: var(--gold-muted); }
+
+    /* FOOTER */
+    .footer {
+      background: var(--crimson-deep);
+      padding: 3rem 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .footer-brand {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--wheat);
+    }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(245,222,179,0.5);
+    }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .footer-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,222,179,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* OCTOPUS SVG animation */
+    @keyframes tentacleSway {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(3deg); }
+      75% { transform: rotate(-3deg); }
+    }
+    .tentacle-anim {
+      transform-origin: top center;
+      animation: tentacleSway 4s ease-in-out infinite;
+    }
+    .tentacle-anim:nth-child(2) { animation-delay: 0.5s; }
+    .tentacle-anim:nth-child(3) { animation-delay: 1s; }
+    .tentacle-anim:nth-child(4) { animation-delay: 1.5s; }
+
+    /* RESPONSIVO */
+    @media (max-width: 1024px) {
+      nav { padding: 1.2rem 2.5rem; }
+      nav.scrolled { padding: 0.9rem 2.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .hero-left {
+        padding: 8rem 2.5rem 4rem;
+        text-align: center;
+        align-items: center;
+      }
+      .hero-scroll-indicator { left: 50%; transform: translateX(-50%); }
+      .hero-right { height: 50vh; }
+
+      .about {
+        grid-template-columns: 1fr;
+        padding: 6rem 2.5rem;
+        gap: 4rem;
+      }
+      .about-badge { right: 1rem; bottom: -1.5rem; width: 110px; height: 110px; }
+
+      .product { padding: 6rem 2.5rem; }
+      .product-showcase {
+        grid-template-columns: 1fr;
+      }
+      .product-right .product-feature { text-align: left; }
+      .product-hero-image img { height: 350px; }
+
+      .big-quote { padding: 6rem 2.5rem; }
+
+      .process { padding: 6rem 2.5rem; }
+      .process-header { grid-template-columns: 1fr; gap: 2rem; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .process-step:nth-child(2) { border-right: none; }
+      .process-step:nth-child(3) { border-right: 1px solid rgba(139,0,0,0.12); border-top: 1px solid rgba(139,0,0,0.12); }
+      .process-step:nth-child(4) { border-right: none; border-top: 1px solid rgba(139,0,0,0.12); }
+
+      .contact {
+        grid-template-columns: 1fr;
+        padding: 6rem 2.5rem;
+        gap: 4rem;
+      }
+
+      .footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 2.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-left { padding: 7rem 1.5rem 3rem; }
+      .about { padding: 5rem 1.5rem; }
+      .product { padding: 5rem 1.5rem; }
+      .big-quote { padding: 5rem 1.5rem; }
+      .process { padding: 5rem 1.5rem; }
+      .process-steps { grid-template-columns: 1fr; }
+      .process-step { border-right: none; border-top: 1px solid rgba(139,0,0,0.12); }
+      .process-step:first-child { border-top: none; }
+      .contact { padding: 5rem 1.5rem; }
+      .footer { padding: 2rem 1.5rem; }
+      .footer-links { gap: 1rem; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .about-stats { grid-template-columns: 1fr; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Scale entrance initial states */
+    .entrance { opacity: 0; transform: scale(0.92); }
+  </style>
+</head>
+<body>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- SECTION:nav -->
+  <nav data-section="nav" id="mainNav">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <!-- Octopus logo simplified -->
+          <ellipse cx="24" cy="20" rx="10" ry="9" fill="#FFD700"/>
+          <circle cx="20" cy="18" r="1.8" fill="#8B0000"/>
+          <circle cx="28" cy="18" r="1.8" fill="#8B0000"/>
+          <!-- Tentacles -->
+          <path d="M14 26 Q10 32 8 38 Q9 40 11 38 Q12 34 15 30" fill="none" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M17 28 Q14 35 13 42 Q14 44 16 42 Q17 36 19 30" fill="none" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M21 29 Q20 37 20 44 Q21 46 23 44 Q23 37 22 29" fill="none" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M25 29 Q26 37 26 44 Q27 46 29 44 Q28 37 27 29" fill="none" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M29 28 Q32 35 33 42 Q34 44 36 42 Q35 36 31 30" fill="none" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M33 26 Q37 32 39 38 Q40 40 38 38 Q37 34 34 30" fill="none" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M15 24 Q9 26 6 30 Q6 32 8 31 Q11 28 16 26" fill="none" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M33 24 Q39 26 42 30 Q42 32 40 31 Q37 28 32 26" fill="none" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        Merdeneaua lui Andrei
+        <span>Brașov · Artizanal</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#about">Povestea</a></li>
+      <li><a href="#product">Produsul</a></li>
+      <li><a href="#process">Procesul</a></li>
+      <li><a href="#contact" class="nav-cta">Comandă</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Meniu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" class="mobile-link">Povestea</a>
+    <a href="#product" class="mobile-link">Produsul</a>
+    <a href="#process" class="mobile-link">Procesul</a>
+    <a href="#contact" class="mobile-link">Comandă</a>
+  </div>
+  <!-- /SECTION:nav -->
+
+  <!-- SECTION:hero -->
+  <section data-section="hero" class="hero">
+    <!-- Decorative octopus SVG -->
+    <svg class="octo-deco" style="right:-8rem;top:10%;width:600px;height:600px;" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="85" rx="45" ry="40" fill="#8B0000"/>
+      <path class="tentacle-anim" d="M55 100 Q30 130 20 170 Q30 180 40 165 Q45 140 60 115" fill="none" stroke="#8B0000" stroke-width="10" stroke-linecap="round"/>
+      <path class="tentacle-anim" d="M70 112 Q55 145 50 185 Q60 192 70 178 Q72 155 80 122" fill="none" stroke="#8B0000" stroke-width="10" stroke-linecap="round"/>
+      <path class="tentacle-anim" d="M88 116 Q83 150 83 190 Q93 196 98 183 Q96 152 92 118" fill="none" stroke="#8B0000" stroke-width="10" stroke-linecap="round"/>
+      <path class="tentacle-anim" d="M112 116 Q116 150 116 190 Q106 196 101 183 Q103 152 108 118" fill="none" stroke="#8B0000" stroke-width="10" stroke-linecap="round"/>
+      <path class="tentacle-anim" d="M128 112 Q143 145 148 185 Q138 192 128 178 Q126 155 118 122" fill="none" stroke="#8B0000" stroke-width="10" stroke-linecap="round"/>
+      <path class="tentacle-anim" d="M144 100 Q168 130 178 170 Q168 180 158 165 Q153 140 138 115" fill="none" stroke="#8B0000" stroke-width="10" stroke-linecap="round"/>
+      <path class="tentacle-anim" d="M60 92 Q30 95 15 115 Q18 128 30 118 Q45 105 65 100" fill="none" stroke="#8B0000" stroke-width="10" stroke-linecap="round"/>
+      <path class="tentacle-anim" d="M140 92 Q168 95 183 115 Q180 128 168 118 Q153 105 133 100" fill="none" stroke="#8B0000" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="85" cy="80" r="8" fill="#F5DEB3"/>
+      <circle cx="115" cy="80" r="8" fill="#F5DEB3"/>
+      <circle cx="85" cy="80" r="4" fill="#1a0a00"/>
+      <circle cx="115" cy="80" r="4" fill="#1a0a00"/>
+    </svg>
+
+    <div class="hero-left">
+      <div class="hero-label">Brașov · Rețetă Unică · Artizanal</div>
+
+      <h1 class="hero-h1" id="heroH1">
+        <div class="split-word"><div class="split-word-inner">Merdenele</div></div>
+        <div class="split-word"><div class="split-word-inner">cu</div></div>
+        <div class="split-word"><div class="split-word-inner"><em>caracatiță</em></div></div>
+        <br>
+        <div class="split-word"><div class="split-word-inner">care fac</div></div>
+        <div class="split-word"><div class="split-word-inner">furori</div></div>
+        <div class="split-word"><div class="split-word-inner">în Brașov</div></div>
+      </h1>
+
+      <p class="hero-sub">
+        30 de ani de expertiză transformați într-o specialitate cu totul aparte. Aluatul crocant, caracatița fragedă și condimentele lui Andrei — o combinație pe care nu o vei găsi nicăieri altundeva.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary"><span>Comandă acum</span></a>
+        <a href="#about" class="btn-ghost">
+          <i class="iconoir-arrow-down-circle"></i>
+          Descoperă povestea
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img
+        src="https://images.unsplash.com/photo-1599598425947-5202edd56fea?w=1200&q=85&auto=format"
+        alt="Merdenele cu caracatiță artizanale, proaspete din cuptor"
+        id="heroImg"
+      >
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <div class="scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+  <!-- /SECTION:hero -->
+
+  <!-- SECTION:marquee -->
+  <div data-section="marquee" class="marquee-strip">
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="marquee-item"><i class="iconoir-star-solid"></i> Rețetă Unică</span>
+      <span class="marquee-item"><i class="iconoir-star-solid"></i> 30 Ani Experiență</span>
+      <span class="marquee-item"><i class="iconoir-star-solid"></i> Caracatiță Proaspătă</span>
+      <span class="marquee-item"><i class="iconoir-star-solid"></i> Brașov, România</span>
+      <span class="marquee-item"><i class="iconoir-star-solid"></i> Artizanal</span>
+      <span class="marquee-item"><i class="iconoir-star-solid"></i> Cu Pasiune</span>
+      <span class="marquee-item"><i class="iconoir-star-solid"></i> Specialitatea Casei</span>
+      <span class="marquee-item"><i class="iconoir-star-solid"></i> Rețetă Unică</span>
+      <span class="marquee-item"><i class="iconoir-star-solid"></i> 30 Ani Experiență</span>
+      <span class="marquee-item"><i class="iconoir-star-solid"></i> Caracatiță Proaspătă</span>
+      <span class="marquee-item"><i class="iconoir-star-solid"></i> Brașov, România</span>
+      <span class="marquee-item"><i class="iconoir-star-solid"></i> Artizanal</span>
+      <span class="marquee-item"><i class="iconoir-star-solid"></i> Cu Pasiune</span>
+      <span class="marquee-item"><i class="iconoir-star-solid"></i> Specialitatea Casei</span>
+    </div>
+  </div>
+  <!-- /SECTION:marquee -->
+
+  <!-- SECTION:about -->
+  <section data-section="about" class="about" id="about">
+    <div class="about-image-wrap entrance">
+      <img
+        src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=85&auto=format"
+        alt="Andrei în bucătărie, 30 de ani de experiență cu fructele de mare"
+      >
+      <div class="about-badge">
+        <strong>30</strong>
+        <span>ani de pasiune</span>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <div class="section-label">Povestea Noastră</div>
+      <h2 class="about-h2">
+        Un bucătar, o pasiune,<br>
+        o <em>rețetă irepetabilă</em>
+      </h2>
+      <p class="about-text">
+        Andrei a petrecut trei decenii în bucătăriile cele mai exigente, specializându-se în fructele de mare. Fiecare vas de caracatiță preparat, fiecare aluat frământat cu mâinile lui l-a adus mai aproape de această specialitate de excepție.
+        <br><br>
+        Merdeneaua lui Andrei nu e o patiserie obișnuită. E suma a 30 de ani de căutare a gustului perfect, adus direct în Brașov cu aceeași grijă cu care ai trata o rețetă de familie.
+      </p>
+
+      <div class="about-stats">
+        <div class="stat-item">
+          <div class="stat-num">30+</div>
+          <div class="stat-label">Ani de experiență</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Rețetă unică în Brașov</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Ingrediente naturale</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Pasiune autentică</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- /SECTION:about -->
+
+  <!-- SECTION:product -->
+  <section data-section="product" class="product" id="product">
+    <div class="product-header entrance">
+      <div class="product-label">Specialitatea Casei</div>
+      <h2 class="product-h2">
+        Merdenele cu<br><em>Caracatiță</em>
+      </h2>
+    </div>
+
+    <div class="product-showcase">
+      <div class="product-info entrance">
+        <div class="product-feature">
+          <h3>Aluat artizanal</h3>
+          <p>Frământat zi de zi după o tehnică proprie, cu straturi crocante care cedează la prima mușcătură, dezvăluind umplutura parfumată.</p>
+        </div>
+        <div class="product-feature">
+          <h3>Caracatiță selectată</h3>
+          <p>Andrei alege personal fiecare lot de caracatiță, gătită lent cu ulei de măsline și mirodenii mediteraneene secrete.</p>
+        </div>
+        <div class="product-feature">
+          <h3>Condimente proprii</h3>
+          <p>Amestecul de condimente reprezintă secretul familiei — mărturisiit nimănui, simțit de toată lumea.</p>
+        </div>
+      </div>
+
+      <div class="product-hero-image entrance">
+        <img
+          src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=85&auto=format"
+          alt="Merdeneaua cu caracatiță, specialitatea lui Andrei din Brașov"
+        >
+        <div class="product-image-label">Specialitatea casei</div>
+      </div>
+
+      <div class="product-right entrance">
+        <div class="product-feature">
+          <h3>Proaspăt în fiecare zi</h3>
+          <p>Nicio merdeneaua nu e pregătită cu o zi înainte. Fiecare comandă e onorată cu produse proaspete, coapte la momentul potrivit.</p>
+        </div>
+        <div class="product-feature">
+          <h3>Un gust de nicăieri altundeva</h3>
+          <p>În Brașov, în toată România — nu vei găsi nicăieri această combinație. Merdeneaua cu caracatiță rămâne unicul lui Andrei.</p>
+        </div>
+        <div class="product-feature">
+          <h3>Comandă directă</h3>
+          <p>Contactează-l direct pe Andrei. Fără intermediari, fără compromisuri. Directă de la bucătar la masa ta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- /SECTION:product -->
+
+  <!-- SECTION:quote -->
+  <section data-section="quote" class="big-quote">
+    <blockquote class="entrance">
+      "O viață întreagă de căutare a gustului perfect — și am găsit-o în combinația care pe toată lumea uimește."
+    </blockquote>
+    <div class="quote-author entrance">
+      <div class="quote-author-line"></div>
+      <div class="quote-author-name">Andrei, maestrul brutar</div>
+    </div>
+  </section>
+  <!-- /SECTION:quote -->
+
+  <!-- SECTION:process -->
+  <section data-section="process" class="process" id="process">
+    <div class="process-header">
+      <div>
+        <div class="section-label">De la idee la farfurie</div>
+        <h2 class="process-h2">
+          Cum se naște<br>o <em>merdeneaua</em><br>desăvârșită
+        </h2>
+      </div>
+      <p class="process-intro">
+        Nu există scurtături. Fiecare etapă e respectată cu strictețe, ca la cartea de bucate scrisă de 30 de ani de experiență.
+      </p>
+    </div>
+
+    <div class="process-steps">
+      <div class="process-step entrance">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="iconoir-hand-card"></i></div>
+        <div class="step-title">Selecția ingredientelor</div>
+        <p class="step-text">Andrei selectează personal caracatița și ingredientele, fără compromisuri în calitate.</p>
+      </div>
+      <div class="process-step entrance">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="iconoir-fire-flame"></i></div>
+        <div class="step-title">Prepararea umpluturii</div>
+        <p class="step-text">Caracatița gătită lent, condimentată cu amestecul secret al lui Andrei, maturată în sucuri proprii.</p>
+      </div>
+      <div class="process-step entrance">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="iconoir-bread-slice"></i></div>
+        <div class="step-title">Aluatul artizanal</div>
+        <p class="step-text">Frământat manual, odihnit, stratificat cu răbdare. Un aluat care respiră înainte de a intra la cuptor.</p>
+      </div>
+      <div class="process-step entrance">
+        <div class="step-num">04</div>
+        <div class="step-icon"><i class="iconoir-package"></i></div>
+        <div class="step-title">Proaspăt la comandă</div>
+        <p class="step-text">Coapte la cerere, livrate cu căldura autentică a unei bucătării adevărate din Brașov.</p>
+      </div>
+    </div>
+  </section>
+  <!-- /SECTION:process -->
+
+  <!-- SECTION:contact -->
+  <section data-section="contact" class="contact" id="contact">
+    <!-- Deco octopus -->
+    <svg class="octo-deco" style="right:-4rem;bottom:-4rem;width:400px;height:400px;opacity:0.04;" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="85" rx="45" ry="40" fill="#FFD700"/>
+      <path d="M55 100 Q30 130 20 170 Q30 180 40 165 Q45 140 60 115" fill="none" stroke="#FFD700" stroke-width="10" stroke-linecap="round"/>
+      <path d="M70 112 Q55 145 50 185 Q60 192 70 178 Q72 155 80 122" fill="none" stroke="#FFD700" stroke-width="10" stroke-linecap="round"/>
+      <path d="M88 116 Q83 150 83 190 Q93 196 98 183 Q96 152 92 118" fill="none" stroke="#FFD700" stroke-width="10" stroke-linecap="round"/>
+      <path d="M112 116 Q116 150 116 190 Q106 196 101 183 Q103 152 108 118" fill="none" stroke="#FFD700" stroke-width="10" stroke-linecap="round"/>
+      <path d="M128 112 Q143 145 148 185 Q138 192 128 178 Q126 155 118 122" fill="none" stroke="#FFD700" stroke-width="10" stroke-linecap="round"/>
+      <path d="M144 100 Q168 130 178 170 Q168 180 158 165 Q153 140 138 115" fill="none" stroke="#FFD700" stroke-width="10" stroke-linecap="round"/>
+      <path d="M60 92 Q30 95 15 115 Q18 128 30 118 Q45 105 65 100" fill="none" stroke="#FFD700" stroke-width="10" stroke-linecap="round"/>
+      <path d="M140 92 Q168 95 183 115 Q180 128 168 118 Q153 105 133 100" fill="none" stroke="#FFD700" stroke-width="10" stroke-linecap="round"/>
+    </svg>
+
+    <div class="contact-left">
+      <div class="contact-label">Comandă · Contact</div>
+      <h2 class="contact-h2">
+        Gata să guști<br>ceva <em>irepetabil?</em>
+      </h2>
+
+      <div class="contact-details">
+        <div class="contact-detail">
+          <i class="iconoir-phone"></i>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Telefon</div>
+            <div class="contact-detail-value"><a href="tel:077023232111">0770 232 321 11</a></div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <i class="iconoir-mail"></i>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-value"><a href="mailto:merdeneauata@gmail.com">merdeneauata@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <i class="iconoir-map-pin"></i>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Adresă</div>
+            <div class="contact-detail-value">Strada Curcii nr.32, Brașov</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form entrance">
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="name">Numele tău</label>
+          <input type="text" id="name" name="name" placeholder="Andrei Ion" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Telefon</label>
+          <input type="tel" id="phone" name="phone" placeholder="07xx xxx xxx" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Comanda ta</label>
+          <textarea id="message" name="message" placeholder="Câte merdenele dorești? Orice detalii sunt binevenite…" required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Trimite Comanda</button>
+      </form>
+    </div>
+  </section>
+  <!-- /SECTION:contact -->
+
+  <!-- SECTION:footer -->
+  <footer data-section="footer" class="footer">
+    <div class="footer-brand">Merdeneaua lui Andrei</div>
+    <div class="footer-copy">© 2025 · Brașov, România · Rețetă unică, pasiune autentică</div>
+    <div class="footer-links">
+      <a href="#about">Povestea</a>
+      <a href="#product">Produsul</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </footer>
+  <!-- /SECTION:footer -->
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+  <!-- Lenis -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- TextType Effect Runtime -->
+  <script>(function(){
+  window.__textType=function(el,opts){
+    var texts=opts.texts||(el.textContent?[el.textContent]:['Hello']);
+    var speed=opts.speed||70;
+    var del=opts.deleteSpeed||40;
+    var pause=opts.pauseMs||1800;
+    var showCursor=opts.cursor!==false;
+    var colors=opts.colors||[];
+    var idx=0,ch=0,deleting=false,running=false;
+    if(!document.getElementById('__tt_style')){
+      var s=document.createElement('style');
+      s.id='__tt_style';
+      s.textContent='.__tt_cursor{display:inline-block;margin-left:1px;animation:__tt_blink 0.65s step-end infinite}@keyframes __tt_blink{0%,100%{opacity:1}50%{opacity:0}}';
+      document.head.appendChild(s);
+    }
+    var cursor=null;
+    if(showCursor){
+      cursor=document.createElement('span');
+      cursor.className='__tt_cursor';
+      cursor.textContent=opts.cursorChar||'|';
+      el.after(cursor);
+      if(colors[0]) cursor.style.color=colors[0];
+    }
+    function tick(){
+      var t=texts[idx%texts.length];
+      if(colors.length) el.style.color=colors[idx%colors.length];
+      if(deleting){
+        ch--;
+        el.textContent=t.slice(0,ch);
+        if(ch===0){deleting=false;idx++;setTimeout(tick,350);return;}
+        setTimeout(tick,del);
+      } else {
+        ch++;
+        el.textContent=t.slice(0,ch);
+        if(ch===t.length){
+          setTimeout(function(){deleting=true;setTimeout(tick,del);},pause);
+          return;
+        }
+        var jitter=opts.variableSpeed?Math.random()*40-20:0;
+        setTimeout(tick,speed+jitter);
+      }
+    }
+    el.textContent='';
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(e){
+        if(e[0].isIntersecting&&!running){running=true;io.disconnect();tick();}
+      },{threshold:0.3});
+      io.observe(el);
+    } else { tick(); }
+  };
+  })();</script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // ─── LENIS SMOOTH SCROLL ───
+      const lenis = new Lenis({
+        lerp: 0.08,
+        smoothWheel: true,
+      });
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      // Sync GSAP ScrollTrigger with Lenis
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+      gsap.ticker.lagSmoothing(0);
+
+      // ─── GSAP REGISTER ───
+      gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+      // ─── CUSTOM CURSOR ───
+      const cursor = document.getElementById('cursor');
+      const ring = document.getElementById('cursorRing');
+      let cursorX = 0, cursorY = 0, ringX = 0, ringY = 0;
+
+      document.addEventListener('mousemove', (e) => {
+        cursorX = e.clientX; cursorY = e.clientY;
+        gsap.to(cursor, { x: cursorX, y: cursorY, duration: 0.05 });
+        gsap.to(ring, { x: cursorX, y: cursorY, duration: 0.25, ease: 'power2.out' });
+      });
+
+      document.querySelectorAll('a, button, .process-step').forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('large'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('large'));
+      });
+
+      // ─── MAGNETIC HOVER ───
+      document.querySelectorAll('.btn-primary, .btn-ghost, .nav-cta, .form-submit').forEach(el => {
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dx = (e.clientX - cx) * 0.25;
+          const dy = (e.clientY - cy) * 0.25;
+          gsap.to(el, { x: dx, y: dy, duration: 0.3, ease: 'power2.out' });
+        });
+        el.addEventListener('mouseleave', () => {
+          gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.4)' });
+        });
+      });
+
+      // ─── NAV SCROLL STATE ───
+      const nav = document.getElementById('mainNav');
+      ScrollTrigger.create({
+        start: 'top+=80',
+        onEnter: () => nav.classList.add('scrolled'),
+        onLeaveBack: () => nav.classList.remove('scrolled'),
+      });
+
+      // ─── HAMBURGER ───
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobileMenu');
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('open');
+        mobileMenu.classList.toggle('open');
+        document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+      });
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('open');
+          mobileMenu.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      });
+
+      // ─── SMOOTH NAV LINKS ───
+      document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const target = document.querySelector(link.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            lenis.scrollTo(target, { offset: -80, duration: 1.4 });
+          }
+        });
+      });
+
+      // ─── HERO WORD SPLIT ENTRANCE ───
+      const splitWords = document.querySelectorAll('.split-word-inner');
+      gsap.set(splitWords, { y: '110%' });
+      gsap.to(splitWords, {
+        y: '0%',
+        duration: 1.1,
+        stagger: 0.08,
+        ease: 'power4.out',
+        delay: 0.3,
+      });
+
+      // Hero label
+      gsap.from('.hero-label', {
+        opacity: 0,
+        y: 20,
+        duration: 0.8,
+        delay: 0.2,
+        ease: 'power3.out',
+      });
+
+      // Hero sub + actions
+      gsap.from('.hero-sub, .hero-actions, .hero-scroll-indicator', {
+        opacity: 0,
+        y: 20,
+        duration: 0.8,
+        stagger: 0.15,
+        delay: 0.9,
+        ease: 'power3.out',
+      });
+
+      // Hero image scale entrance
+      gsap.from('#heroImg', {
+        scale: 1.1,
+        duration: 1.6,
+        ease: 'power3.out',
+        delay: 0.1,
+      });
+
+      // ─── SCALE ENTRANCE ON SCROLL ───
+      document.querySelectorAll('.entrance').forEach(el => {
+        gsap.from(el, {
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 85%',
+          },
+          opacity: 0,
+          scale: 0.92,
+          duration: 0.9,
+          ease: 'power3.out',
+        });
+      });
+
+      // ─── SECTION LABEL REVEALS ───
+      document.querySelectorAll('.section-label, .product-label, .contact-label, .process-header').forEach(el => {
+        gsap.from(el, {
+          scrollTrigger: { trigger: el, start: 'top 88%' },
+          opacity: 0,
+          x: -20,
+          duration: 0.7,
+          ease: 'power3.out',
+        });
+      });
+
+      // ─── ABOUT H2 WORD SPLIT ───
+      const aboutH2 = document.querySelector('.about-h2');
+      if (aboutH2) {
+        gsap.from(aboutH2, {
+          scrollTrigger: { trigger: aboutH2, start: 'top 85%' },
+          opacity: 0,
+          y: 30,
+          duration: 0.9,
+          ease: 'power3.out',
+        });
+      }
+
+      // ─── PRODUCT H2 ───
+      const productH2 = document.querySelector('.product-h2');
+      if (productH2) {
+        gsap.from(productH2, {
+          scrollTrigger: { trigger: productH2, start: 'top 85%' },
+          opacity: 0,
+          scale: 0.9,
+          duration: 1,
+          ease: 'power3.out',
+        });
+      }
+
+      // ─── BIG QUOTE DRAMATIC REVEAL ───
+      const blockquote = document.querySelector('.big-quote blockquote');
+      if (blockquote) {
+        gsap.from(blockquote, {
+          scrollTrigger: { trigger: blockquote, start: 'top 80%' },
+          opacity: 0,
+          scale: 0.88,
+          duration: 1.2,
+          ease: 'power4.out',
+        });
+      }
+
+      // ─── PROCESS STEPS STAGGER ───
+      gsap.from('.process-step', {
+        scrollTrigger: {
+          trigger: '.process-steps',
+          start: 'top 80%',
+        },
+        opacity: 0,
+        y: 40,
+        scale: 0.95,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: 'power3.out',
+      });
+
+      // ─── CONTACT H2 ───
+      const contactH2 = document.querySelector('.contact-h2');
+      if (contactH2) {
+        gsap.from(contactH2, {
+          scrollTrigger: { trigger: contactH2, start: 'top 85%' },
+          opacity: 0,
+          scale: 0.9,
+          duration: 1,
+          ease: 'power3.out',
+        });
+      }
+
+      // ─── ABOUT STATS COUNTER ───
+      const statNums = document.querySelectorAll('.stat-num');
+      statNums.forEach(stat => {
+        ScrollTrigger.create({
+          trigger: stat,
+          start: 'top 85%',
+          once: true,
+          onEnter: () => {
+            stat.style.opacity = '1';
+            gsap.from(stat, { scale: 0.5, opacity: 0, duration: 0.6, ease: 'back.out(2)' });
+          }
+        });
+      });
+
+      // ─── HERO IMAGE PARALLAX ───
+      gsap.to('#heroImg', {
+        yPercent: 15,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero',
+          scrub: true,
+        }
+      });
+
+      // ─── CONTACT DETAILS STAGGER ───
+      gsap.from('.contact-detail', {
+        scrollTrigger: { trigger: '.contact-details', start: 'top 85%' },
+        opacity: 0,
+        x: -20,
+        duration: 0.6,
+        stagger: 0.12,
+        ease: 'power3.out',
+      });
+
+    }); // end DOMContentLoaded
+
+    // ─── FORM SUBMIT ───
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = 'Comanda trimisă! ✓';
+      btn.style.background = '#FFD700';
+      btn.style.color = '#1a0a00';
+      setTimeout(() => {
+        btn.textContent = 'Trimite Comanda';
+        btn.style.background = '';
+        btn.style.color = '';
+        e.target.reset();
+      }, 3500);
+    }
+  </script>
+
+
+<script>
+/* ── Injected Effect Runtimes ── */
+(function(){
+window.__textType=function(el,opts){
+  var texts=opts.texts||(el.textContent?[el.textContent]:['Hello']);
+  var speed=opts.speed||70;
+  var del=opts.deleteSpeed||40;
+  var pause=opts.pauseMs||1800;
+  var showCursor=opts.cursor!==false;
+  var colors=opts.colors||[];
+  var idx=0,ch=0,deleting=false,running=false;
+
+  if(!document.getElementById('__tt_style')){
+    var s=document.createElement('style');
+    s.id='__tt_style';
+    s.textContent='.__tt_cursor{display:inline-block;margin-left:1px;animation:__tt_blink 0.65s step-end infinite}@keyframes __tt_blink{0%,100%{opacity:1}50%{opacity:0}}';
+    document.head.appendChild(s);
+  }
+
+  var cursor=null;
+  if(showCursor){
+    cursor=document.createElement('span');
+    cursor.className='__tt_cursor';
+    cursor.textContent=opts.cursorChar||'|';
+    el.after(cursor);
+    if(colors[0]) cursor.style.color=colors[0];
+  }
+
+  function tick(){
+    var t=texts[idx%texts.length];
+    if(colors.length) el.style.color=colors[idx%colors.length];
+    if(deleting){
+      ch--;
+      el.textContent=t.slice(0,ch);
+      if(ch===0){deleting=false;idx++;setTimeout(tick,350);return;}
+      setTimeout(tick,del);
+    } else {
+      ch++;
+      el.textContent=t.slice(0,ch);
+      if(ch===t.length){
+        setTimeout(function(){deleting=true;setTimeout(tick,del);},pause);
+        return;
+      }
+      var jitter=opts.variableSpeed?Math.random()*40-20:0;
+      setTimeout(tick,speed+jitter);
+    }
+  }
+
+  el.textContent='';
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(e){
+      if(e[0].isIntersecting&&!running){running=true;io.disconnect();tick();}
+    },{threshold:0.3});
+    io.observe(el);
+  } else { tick(); }
+};
+})();
+</script>
+</body>
+</html>
